@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF‑8" />
+<meta name="viewport" content="width=device‑width, initial-scale=1.0" />
+<title>My Portfolio</title>
+<style>
+  :root {
+    --bg-light: #f5f7fa;
+    --bg-dark: #121212;
+    --text-light: #333;
+    --text-dark: #eee;
+    --accent: #8e44ad;
+    --glass-bg: rgba(255,255,255,0.15);
+  }
+  [data-theme="light"] {
+    --bg: var(--bg-light);
+    --text: var(--text-light);
+  }
+  [data-theme="dark"] {
+    --bg: var(--bg-dark);
+    --text: var(--text-dark);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    transition: background 0.3s, color 0.3s;
+  }
+  header{
+    position: sticky;top:0;padding:20px;
+    display:flex;justify-content:space-between;align-items:center;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+  }
+  header nav ul{display:flex;gap:1rem;}
+  header nav a{color:var(--text);text-decoration:none;transition:color .3s;}
+  header nav a:hover{color:var(--accent);}
+  .toggle-btn{cursor:pointer;font-size:1.2rem;}
+  .hero{
+    height:90vh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+    background: linear-gradient(135deg, #8e44ad, #6a1b9a);
+    color: #fff; text-align:center; position:relative;
+    overflow:hidden;
+  }
+  .hero h1{
+    font-size:3rem;animation:fadeInDown 1s ease;
+  }
+  .hero p{font-size:1.2rem;opacity:0.9;animation:fadeInUp 1s ease;}
+  @keyframes fadeInDown{from{opacity:0;transform: translateY(-20px);}to{opacity:1;transform:none;}}
+  @keyframes fadeInUp{from{opacity:0;transform: translateY(20px);}to{opacity:1;transform:none;}}
+  section{padding:80px 20px;}
+  .projects{display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));}
+  .card{
+    background: var(--glass-bg);padding:2rem;border-radius:12px;
+    backdrop-filter:blur(15px);box-shadow:0 8px 20px rgba(0,0,0,0.1);
+    transition: transform .3s;
+  }
+  .card:hover{transform: translateY(-10px);}
+  .card h3{margin-bottom:1rem;color:var(--accent);}
+  .social-links{display:flex;justify-content:center;gap:1rem;font-size:1.5rem;margin-top:1rem;}
+</style>
+</head>
+<body data-theme="light">
+<header>
+  <h2>MyName</h2>
+  <nav><ul>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul></nav>
+  <div class="toggle-btn">🌓</div>
+</header>
+
+<section class="hero">
+  <h1>Hello, I'm [Your Name]</h1>
+  <p>Creative Developer • UI Innovator • Problem Solver</p>
+</section>
+
+<section id="projects">
+  <h2 style="text-align:center; color:var(--accent)">Projects</h2>
+  <div class="projects">
+    <div class="card">
+      <h3>Project A</h3><p>Short description with hover info maybe.</p>
+    </div>
+    <div class="card">
+      <h3>Project B</h3><p>Another awesome piece with glass effect.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2 style="text-align:center; color:var(--accent)">Contact</h2>
+  <div class="social-links">
+    <!-- Replace emojis with SVG icons -->
+    <a href="#" title="GitHub">🐱</a><a href="#" title="LinkedIn">💼</a><a href="#" title="Twitter">🐦</a>
+  </div>
+</section>
+
+<script>
+  const btn = document.querySelector('.toggle-btn');
+  btn.onclick = () => {
+    const theme = document.body.getAttribute('data-theme');
+    document.body.setAttribute('data-theme', theme==='light'?'dark':'light');
+  };
+</script>
+</body>
+</html>
